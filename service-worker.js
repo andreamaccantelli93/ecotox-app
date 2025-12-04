@@ -1,4 +1,4 @@
-const CACHE_NAME = "ecotox-cache-v1";
+const CACHE_NAME = "ecotox-cache-v2";
 
 const ASSETS_TO_CACHE = [
   "./",
@@ -14,12 +14,10 @@ const ASSETS_TO_CACHE = [
   "./icons/icon-512.png"
 ];
 
-// INSTALL: pre-cache risorse
+// INSTALL: pre-cache
 self.addEventListener("install", event => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then(cache => {
-      return cache.addAll(ASSETS_TO_CACHE);
-    })
+    caches.open(CACHE_NAME).then(cache => cache.addAll(ASSETS_TO_CACHE))
   );
 });
 
@@ -36,14 +34,30 @@ self.addEventListener("activate", event => {
   );
 });
 
-// FETCH: strategia cache-first
+// FETCH
 self.addEventListener("fetch", event => {
-  if (event.request.method !== "GET") return;
+  const req = event.request;
 
+  // Lasciamo stare metodi non-GET
+  if (req.method !== "GET") return;
+
+  // Navigazioni tra pagine (click sui link, location.href, ecc.)
+  if (req.mode === "navigate") {
+    event.respondWith(
+      caches.match(req).then(cached => {
+        if (cached) return cached;
+        // se non abbiamo quella pagina, almeno torniamo alla home
+        return caches.match("./index.html");
+      })
+    );
+    return;
+  }
+
+  // Per il resto: cache-first
   event.respondWith(
-    caches.match(event.request).then(cached => {
+    caches.match(req).then(cached => {
       if (cached) return cached;
-      return fetch(event.request).catch(() => cached);
+      return fetch(req).catch(() => cached);
     })
   );
 });
