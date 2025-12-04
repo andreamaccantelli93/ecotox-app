@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <title>Ecotox Sampling App - Seleziona Progetto</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    body {
+      font-family: system-ui, sans-serif;
+      margin: 0;
+      padding: 1rem;
+      max-width: 600px;
+      margin-inline: auto;
+    }
+    h1 { margin-top: 0.3rem; }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.8rem;
+      margin-top: 1.2rem;
+    }
+    button.project-btn {
+      display: block;
+      width: 100%;
+      padding: 1rem;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      text-align: center;
+      font-size: 1rem;
+      background: #f9f9f9;
+      cursor: pointer;
+    }
+    button.project-btn:hover {
+      background: #e0f2f1;
+    }
+    p.small { font-size: 0.8rem; color: #555; }
+  </style>
+</head>
+<body>
+  <h1>Ecotox Sampling App</h1>
+  <p class="small">
+    1) Seleziona il <strong>progetto</strong>.<br>
+    2) Poi sceglierai la <strong>matrice</strong> (per ora Plankton &amp; Floating Litter).
+  </p>
+
+  <div class="grid">
+    <button class="project-btn" data-project="MIRAMAR">
+      Progetto MIRAMAR
+    </button>
+    <button class="project-btn" data-project="MedPROACT">
+      Progetto MedPROACT
+    </button>
+  </div>
+
+  <script>
+    document.querySelectorAll(".project-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const project = btn.dataset.project;
+        localStorage.setItem("current_project", project);
+        window.location.href = "matrices.html";
+      });
+    });
+  </script>
+</body>
+</html>

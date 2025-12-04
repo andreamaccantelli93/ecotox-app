@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <title>Ecotox Sampling App - Seleziona Matrice</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    body {
+      font-family: system-ui, sans-serif;
+      margin: 0;
+      padding: 1rem;
+      max-width: 600px;
+      margin-inline: auto;
+    }
+    h1 { margin-top: 0.3rem; }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.8rem;
+      margin-top: 1.2rem;
+    }
+    a.matrix-btn, button.matrix-btn {
+      display: block;
+      padding: 1rem;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      text-align: center;
+      font-size: 1rem;
+      text-decoration: none;
+      background: #f9f9f9;
+    }
+    a.matrix-btn:hover {
+      background: #e0f2f1;
+    }
+    button.matrix-btn {
+      opacity: 0.5;
+      cursor: default;
+    }
+    p.small { font-size: 0.8rem; color: #555; }
+    .project-label { font-size: 0.9rem; margin-top: 0.3rem; }
+    .back {
+      font-size: 0.8rem;
+      text-decoration: none;
+      color: #1565c0;
+    }
+    .back:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <a href="index.html" class="back">&larr; Cambia progetto</a>
+  <h1>Seleziona Matrice</h1>
+  <p class="project-label">
+    Progetto corrente: <strong id="project-name"></strong>
+  </p>
+  <p class="small">
+    Per ora è attivo solo <strong>Plankton &amp; Floating Litter</strong>.
+  </p>
+
+  <div class="grid">
+    <a class="matrix-btn" href="plankton.html">
+      PLANKTON &amp; FLOATING LITTER
+    </a>
+    <button class="matrix-btn" type="button" title="In sviluppo">
+      ORGANISMI &amp; TESSUTI (coming soon)
+    </button>
+    <button class="matrix-btn" type="button" title="In sviluppo">
+      SEDIMENTI (coming soon)
+    </button>
+    <button class="matrix-btn" type="button" title="In sviluppo">
+      ACQUA (coming soon)
+    </button>
+  </div>
+
+  <script>
+    const project = localStorage.getItem("current_project");
+    document.getElementById("project-name").textContent =
+      project || "Nessun progetto selezionato";
+  </script>
+</body>
+</html>

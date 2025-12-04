@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <title>Plankton & Floating Litter - Schede di campionamento</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    body {
+      font-family: system-ui, sans-serif;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 1rem;
+    }
+    h1, h2 { margin-top: 0.5rem; }
+    a.back {
+      font-size: 0.8rem;
+      text-decoration: none;
+      color: #1565c0;
+    }
+    a.back:hover { text-decoration: underline; }
+    .project-label { font-size: 0.9rem; margin-top: 0.3rem; }
+    fieldset {
+      margin-top: 0.8rem;
+      padding: 0.8rem;
+      border-radius: 4px;
+    }
+    legend {
+      font-weight: bold;
+      padding: 0 0.4rem;
+    }
+    label {
+      display: block;
+      margin-top: 0.4rem;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 0.35rem;
+      margin-top: 0.15rem;
+      box-sizing: border-box;
+      font-size: 0.9rem;
+    }
+    textarea { resize: vertical; }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.7rem;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.7rem;
+    }
+    .checkbox-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-top: 0.4rem;
+      font-size: 0.85rem;
+    }
+    .checkbox-group label {
+      font-weight: 400;
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+      margin-top: 0;
+    }
+    .checkbox-group input[type="checkbox"] {
+      width: auto;
+    }
+    .buttons {
+      margin-top: 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    button {
+      padding: 0.5rem 0.9rem;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+    table {
+      width: 100%;
+      margin-top: 1rem;
+      border-collapse: collapse;
+      font-size: 0.8rem;
+    }
+    th, td {
+      border: 1px solid #ccc;
+      padding: 0.25rem;
+      text-align: left;
+    }
+    th { background: #f2f2f2; }
+    .small { font-size: 0.75rem; color: #555; margin-top: 0.5rem; }
+  </style>
+</head>
+<body>
+  <a href="matrices.html" class="back">&larr; Torna alla scelta matrice</a>
+  <h1>PLANKTON, FLOATING and WATER COLUMN MICROLITTER</h1>
+  <p class="project-label">
+    Progetto corrente: <strong id="project-name"></strong>
+  </p>
+  <p class="small">Matrice: Plankton &amp; Floating Litter.</p>
+
+  <form id="form-campione">
+    <fieldset>
+      <legend>Identificazione campione</legend>
+      <div class="grid-2">
+        <div>
+          <label>SAMPLE ID
+            <input type="text" id="sample_id" required />
+          </label>
+        </div>
+        <div>
+          <label>SAMPLING AREA
+            <input type="text" id="sampling_area" />
+          </label>
+        </div>
+      </div>
+      <label>DATE
+        <input type="date" id="date" />
+      </label>
+    </fieldset>
+
+    <fieldset>
+      <legend>Tipologia campione</legend>
+      <div class="grid-2">
+        <div>
+          <strong>SURFACE WATER</strong>
+          <div class="checkbox-group">
+            <label>
+              <input type="checkbox" id="sw_manta" />
+              Trawl performed (Manta)
+            </label>
+            <label>
+              <input type="checkbox" id="sw_microlitter" />
+              Microlitter (WP2)
+            </label>
+            <label>
+              <input type="checkbox" id="sw_plankton_200" />
+              Plankton WP2 (200µm)
+            </label>
+            <label>
+              <input type="checkbox" id="sw_plankton_100" />
+              Plankton WP2 (100µm)
+            </label>
+          </div>
+        </div>
+        <div>
+          <strong>WATER COLUMN</strong>
+          <div class="checkbox-group">
+            <label>
+              <input type="checkbox" id="wc_pump" />
+              Pump performed (in situ)
+            </label>
+            <label>
+              <input type="checkbox" id="wc_microlitter" />
+              Microlitter (WP2)
+            </label>
+            <label>
+              <input type="checkbox" id="wc_plankton_200" />
+              Plankton WP2 (200µm)
+            </label>
+            <label>
+              <input type="checkbox" id="wc_plankton_100" />
+              Plankton WP2 (100µm)
+            </label>
+          </div>
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Coordinate e trawling</legend>
+      <h4>COORDINATES</h4>
+      <div class="grid-2">
+        <div>
+          <strong>START</strong>
+          <label>LONGITUDE
+            <input type="text" id="start_long" />
+          </label>
+          <label>LATITUDE
+            <input type="text" id="start_lat" />
+          </label>
+          <label>TIME
+            <input type="time" id="start_time" />
+          </label>
+        </div>
+        <div>
+          <strong>END</strong>
+          <label>LONGITUDE
+            <input type="text" id="end_long" />
+          </label>
+          <label>LATITUDE
+            <input type="text" id="end_lat" />
+          </label>
+          <label>TIME
+            <input type="time" id="end_time" />
+          </label>
+        </div>
+      </div>
+
+      <div class="grid-3" style="margin-top:0.8rem;">
+        <div>
+          <label>VESSEL SPEED (kn)
+            <input type="text" id="vessel_speed" />
+          </label>
+        </div>
+        <div>
+          <label>DURATION OF THE TRAWL (min)
+            <input type="text" id="trawl_duration" />
+          </label>
+        </div>
+        <div>
+          <label>DEPTH (m)
+            <input type="text" id="depth" />
+          </label>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-top:0.8rem;">
+        <div>
+          <label>FLOWMETER START
+            <input type="text" id="flow_start" />
+          </label>
+        </div>
+        <div>
+          <label>FLOWMETER END
+            <input type="text" id="flow_end" />
+          </label>
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Condizioni ambientali</legend>
+      <div class="grid-2">
+        <div>
+          <label>Sea
+            <input type="text" id="sea" placeholder="es. calm, moderate, rough" />
+          </label>
+        </div>
+        <div>
+          <label>Sky
+            <input type="text" id="sky" placeholder="es. clear, cloudy" />
+          </label>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div>
+          <label>Water Temp. (°C)
+            <input type="text" id="water_temp" />
+          </label>
+        </div>
+        <div>
+          <label>Wind
+            <input type="text" id="wind" />
+          </label>
+        </div>
+      </div>
+      <label>BATHYMETRY
+        <input type="text" id="bathymetry" />
+      </label>
+    </fieldset>
+
+    <fieldset>
+      <legend>Note</legend>
+      <label>NOTES
+        <textarea id="notes" rows="3"></textarea>
+      </label>
+    </fieldset>
+
+    <div class="buttons">
+      <button type="submit">Salva campione</button>
+      <button type="button" id="btn-reset">Cancella form</button>
+      <button type="button" id="btn-export-csv">Esporta tutti i campioni (CSV)</button>
+    </div>
+  </form>
+
+  <h2>Campioni salvati</h2>
+  <p class="small">Ogni riga ha un tasto “PDF” che compila il template ufficiale con il logo del progetto.</p>
+
+  <table id="tabella">
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>SAMPLE ID</th>
+        <th>DATE</th>
+        <th>AREA</th>
+        <th>Surface</th>
+        <th>Water column</th>
+        <th>PDF</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+
+  <!-- pdf-lib da CDN -->
+  <script src="https://unpkg.com/pdf-lib/dist/pdf-lib.min.js"></script>
+
+  <script>
+    const STORAGE_KEY = "campioni_plankton_floating";
+
+    function getCurrentProject() {
+      return localStorage.getItem("current_project") || "";
+    }
+
+    document.getElementById("project-name").textContent =
+      getCurrentProject() || "Nessun progetto selezionato";
+
+    function caricaCampioni() {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      return raw ? JSON.parse(raw) : [];
+    }
+
+    function salvaCampioni(arr) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(arr));
+    }
+
+    function aggiornaTabella() {
+      const campioni = caricaCampioni();
+      const tbody = document.querySelector("#tabella tbody");
+      tbody.innerHTML = "";
+      campioni.forEach((c, i) => {
+        const tr = document.createElement("tr");
+
+        const surface = [];
+        if (c.sw_manta)          surface.push("Manta trawl");
+        if (c.sw_microlitter)    surface.push("Microlitter");
+        if (c.sw_plankton_200)   surface.push("Plankton 200µm");
+        if (c.sw_plankton_100)   surface.push("Plankton 100µm");
+
+        const watercol = [];
+        if (c.wc_pump)           watercol.push("Pump");
+        if (c.wc_microlitter)    watercol.push("Microlitter");
+        if (c.wc_plankton_200)   watercol.push("Plankton 200µm");
+        if (c.wc_plankton_100)   watercol.push("Plankton 100µm");
+
+        tr.innerHTML = `
+          <td>${i + 1}</td>
+          <td>${c.sample_id}</td>
+          <td>${c.date || ""}</td>
+          <td>${c.sampling_area || ""}</td>
+          <td>${surface.join("; ")}</td>
+          <td>${watercol.join("; ")}</td>
+          <td><button type="button" class="btn-pdf" data-index="${i}">PDF</button></td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      tbody.querySelectorAll(".btn-pdf").forEach(btn => {
+        btn.addEventListener("click", async () => {
+          const idx = parseInt(btn.dataset.index, 10);
+          const campioni = caricaCampioni();
+          try {
+            await generaPdfScheda(campioni[idx]);
+          } catch (err) {
+            console.error("Errore nella generazione del PDF:", err);
+            alert("Errore nella generazione del PDF (vedi console).");
+          }
+        });
+      });
+    }
+
+    document.getElementById("form-campione").addEventListener("submit", e => {
+      e.preventDefault();
+      const campioni = caricaCampioni();
+      const nuovo = {
+        sample_id: document.getElementById("sample_id").value,
+        sampling_area: document.getElementById("sampling_area").value,
+        date: document.getElementById("date").value,
+
+        project: getCurrentProject(),
+
+        sw_manta:         document.getElementById("sw_manta").checked,
+        sw_microlitter:   document.getElementById("sw_microlitter").checked,
+        sw_plankton_200:  document.getElementById("sw_plankton_200").checked,
+        sw_plankton_100:  document.getElementById("sw_plankton_100").checked,
+        wc_pump:          document.getElementById("wc_pump").checked,
+        wc_microlitter:   document.getElementById("wc_microlitter").checked,
+        wc_plankton_200:  document.getElementById("wc_plankton_200").checked,
+        wc_plankton_100:  document.getElementById("wc_plankton_100").checked,
+
+        start_long: document.getElementById("start_long").value,
+        start_lat: document.getElementById("start_lat").value,
+        start_time: document.getElementById("start_time").value,
+        end_long: document.getElementById("end_long").value,
+        end_lat: document.getElementById("end_lat").value,
+        end_time: document.getElementById("end_time").value,
+
+        vessel_speed: document.getElementById("vessel_speed").value,
+        trawl_duration: document.getElementById("trawl_duration").value,
+        depth: document.getElementById("depth").value,
+        flow_start: document.getElementById("flow_start").value,
+        flow_end: document.getElementById("flow_end").value,
+
+        sea: document.getElementById("sea").value,
+        sky: document.getElementById("sky").value,
+        water_temp: document.getElementById("water_temp").value,
+        wind: document.getElementById("wind").value,
+        bathymetry: document.getElementById("bathymetry").value,
+
+        notes: document.getElementById("notes").value
+      };
+      campioni.push(nuovo);
+      salvaCampioni(campioni);
+      aggiornaTabella();
+      e.target.reset();
+    });
+
+    document.getElementById("btn-reset").addEventListener("click", () => {
+      document.getElementById("form-campione").reset();
+    });
+
+    document.getElementById("btn-export-csv").addEventListener("click", () => {
+      const campioni = caricaCampioni();
+      if (campioni.length === 0) {
+        alert("Nessun campione salvato.");
+        return;
+      }
+      const header = [
+        "sample_id","project","sampling_area","date",
+        "sw_manta","sw_microlitter","sw_plankton_200","sw_plankton_100",
+        "wc_pump","wc_microlitter","wc_plankton_200","wc_plankton_100",
+        "start_long","start_lat","start_time",
+        "end_long","end_lat","end_time",
+        "vessel_speed","trawl_duration","depth",
+        "flow_start","flow_end",
+        "sea","sky","water_temp","wind",
+        "bathymetry","notes"
+      ];
+      const rows = [header.join(",")];
+      campioni.forEach(c => {
+        const r = header.map(h => {
+          const v = (c[h] ?? "").toString().replace(/"/g, '""');
+          return `"${v}"`;
+        });
+        rows.push(r.join(","));
+      });
+      const blob = new Blob([rows.join("\n")], { type: "text/csv" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "plankton_floating_litter_samples.csv";
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    async function generaPdfScheda(c) {
+      console.log("Generazione PDF per campione:", c.sample_id);
+
+      if (!window.PDFLib) {
+        throw new Error("PDFLib non è caricato.");
+      }
+
+      const response = await fetch("plankton_template_campi.pdf");
+      if (!response.ok) {
+        throw new Error("Impossibile caricare plankton_template_campi.pdf");
+      }
+      const existingPdfBytes = await response.arrayBuffer();
+
+      const { PDFDocument } = PDFLib;
+      const pdfDoc = await PDFDocument.load(existingPdfBytes);
+      const form = pdfDoc.getForm();
+
+      // debug: lista campi nel PDF
+      form.getFields().forEach(f => {
+        console.log("Campo nel PDF:", f.getName());
+      });
+
+      const safeSetText = (name, value) => {
+        try {
+          const f = form.getTextField(name);
+          f.setText(value || "");
+        } catch (err) {
+          console.warn("Campo testo mancante nel PDF:", name);
+        }
+      };
+
+      const safeCheck = (name, checked) => {
+        try {
+          const cb = form.getCheckBox(name);
+          if (checked) cb.check(); else cb.uncheck();
+        } catch (err) {
+          console.warn("Checkbox mancante nel PDF:", name);
+        }
+      };
+
+      // === MAPPATURA DA EXCEL ===
+      // Text*
+      safeSetText("Text1",  c.sample_id);
+      safeSetText("Text2",  c.sampling_area);
+      safeSetText("Text6",  c.date);
+
+      safeSetText("Text15", c.start_long);
+      safeSetText("Text16", c.start_lat);
+      safeSetText("Text17", c.start_time);
+
+      safeSetText("Text24", c.end_long);
+      safeSetText("Text25", c.end_lat);
+      safeSetText("Text26", c.end_time);
+
+      safeSetText("Text18", c.vessel_speed);
+      safeSetText("Text19", c.trawl_duration);
+
+      safeSetText("Text20", c.flow_start);
+      safeSetText("Text22", c.flow_end);
+      safeSetText("Text23", c.depth);
+
+      safeSetText("Text29", c.sea);
+      safeSetText("Text30", c.sky);
+      safeSetText("Text31", c.water_temp);
+      safeSetText("Text32", c.wind);
+
+      safeSetText("Text27", c.bathymetry);
+      safeSetText("Text28", c.notes);
+
+      // Button*
+      // SURFACE
+      safeCheck("Button7",  c.sw_manta);          // da "sw_trawl" nel file Excel, ma semanticamente manta
+      safeCheck("Button10", c.sw_microlitter);
+      safeCheck("Button8",  c.sw_plankton_200);
+      safeCheck("Button9",  c.sw_plankton_100);
+      // WATER COLUMN
+      safeCheck("Button11", c.wc_pump);
+      safeCheck("Button14", c.wc_microlitter);
+      safeCheck("Button12", c.wc_plankton_200);
+      safeCheck("Button13", c.wc_plankton_100);
+
+      // Logo progetto
+      const project = c.project || getCurrentProject();
+      let logoBytes = null;
+      try {
+        if (project === "MIRAMAR") {
+          const res = await fetch("logo_miramar.png");
+          if (res.ok) logoBytes = await res.arrayBuffer();
+        } else if (project === "MedPROACT") {
+          const res = await fetch("logo_medproact.png");
+          if (res.ok) logoBytes = await res.arrayBuffer();
+        }
+      } catch (e) {
+        console.warn("Logo non caricato:", e);
+      }
+
+      if (logoBytes) {
+        try {
+          const pngImage = await pdfDoc.embedPng(logoBytes);
+          const page = pdfDoc.getPages()[0];
+          const { width, height } = page.getSize();
+          const pngDims = pngImage.scale(0.3);
+          const x = 40;
+          const y = height - pngDims.height - 30;
+          page.drawImage(pngImage, {
+            x,
+            y,
+            width: pngDims.width,
+            height: pngDims.height
+          });
+        } catch (e) {
+          console.warn("Errore nell'inserimento del logo PNG:", e);
+        }
+      }
+
+      const pdfBytes = await pdfDoc.save();
+      const blob = new Blob([pdfBytes], { type: "application/pdf" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      const fname = `plankton_${(c.sample_id || "sample").replace(/[^a-zA-Z0-9_-]/g, "_")}.pdf`;
+      a.href = url;
+      a.download = fname;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    aggiornaTabella();
+  </script>
+</body>
+</html>
